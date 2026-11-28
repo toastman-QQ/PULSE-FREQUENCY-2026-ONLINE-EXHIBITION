@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《脈動與頻率》PULSE & FREQUENCY — 2026 當AI遇見生成藝術 期末線上展</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Sans TC, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Noto Sans TC"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            void: '#06080f',
+            surface: '#0c101c',
+            panel: '#121829',
+            mech: '#00f0ff',
+            geo: '#10b981',
+            music: '#a855f7',
+            civic: '#f59e0b',
+            health: '#f43f5e',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================
+       Base Museum Dark Aesthetic & Grid Texture
+       ========================================= */
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #06080f;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural grid background */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Notebook grid for Sketch Tab */
+    .bg-sketch-grid {
+      background-color: #0b101d;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06080f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Equalizer Animation for Ambient Sound Button */
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-playing .eq-bar-1 { animation: eqBar 0.8s ease-in-out infinite; }
+    .eq-playing .eq-bar-2 { animation: eqBar 0.6s ease-in-out infinite 0.15s; }
+    .eq-playing .eq-bar-3 { animation: eqBar 0.9s ease-in-out infinite 0.3s; }
+    .eq-playing .eq-bar-4 { animation: eqBar 0.7s ease-in-out infinite 0.1s; }
+
+    /* =========================================
+       Virtual Gallery Spatial Mockup Styling
+       ========================================= */
+    .gallery-room {
+      position: relative;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08) 0%, #090c14 55%, #04060a 100%);
+      overflow: hidden;
+    }
+
+    /* Overhead Museum Spotlight Cone */
+    .gallery-spotlight {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 75%;
+      height: 85%;
+      background: conic-gradient(from 180deg at 50% 0%, transparent 140deg, rgba(255, 255, 255, 0.09) 168deg, rgba(255, 255, 255, 0.14) 180deg, rgba(255, 255, 255, 0.09) 192deg, transparent 220deg);
+      pointer-events: none;
+      filter: blur(8px);
+      z-index: 1;
+    }
+
+    /* Gallery Wall & Floor Division */
+    .gallery-floor {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 24%;
+      background: linear-gradient(to bottom, #0d1220 0%, #05070d 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 2;
+    }
+
+    /* Subtle floor reflection under artwork */
+    .floor-reflection {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 55%;
+      height: 100%;
+      background: radial-gradient(ellipse at top, var(--accent-glow, rgba(0, 240, 255, 0.18)) 0%, transparent 72%);
+      pointer-events: none;
+    }
+
+    /* Display Mode: Projection Wall */
+    .spatial-frame-projection {
+      width: 68%;
+      max-width: 520px;
+      aspect-ratio: 16 / 10;
+      box-shadow: 0 0 60px var(--accent-glow, rgba(0, 240, 255, 0.25)), 0 20px 50px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transform: translateY(-6%);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Display Mode: Lightbox Frame */
+    .spatial-frame-lightbox {
+      width: 44%;
+      max-width: 340px;
+      aspect-ratio: 4 / 3;
+      padding: 12px;
+      background: #0f131f;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 0 18px rgba(255, 255, 255, 0.12),
+        0 0 32px var(--accent-glow, rgba(0, 240, 255, 0.22)),
+        0 24px 45px rgba(0, 0, 0, 0.85);
+      transform: translateY(-4%);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (max-width: 640px) {
+      .spatial-frame-projection { width: 84%; }
+      .spatial-frame-lightbox { width: 62%; padding: 8px; }
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 bg-grid-pattern">
+
+  <!-- =========================================
+       1. NAVIGATION BAR (Sticky Glassmorphic)
+       ========================================= -->
+  <header class="fixed top-0 inset-x-0 z-40 border-b border-white/10 bg-[#06080f]/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <span class="relative flex h-3 w-3">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-400"></span>
+        </span>
+        <div class="flex flex-col leading-none">
+          <span class="font-display font-bold tracking-wider text-sm sm:text-base text-white group-hover:text-cyan-300 transition-colors">
+            PULSE &amp; FREQUENCY
+          </span>
+          <span class="font-mono text-[10px] text-slate-400 tracking-widest mt-0.5">
+            2026 ONLINE EXHIBITION
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+        <a href="#statement" class="hover:text-white transition-colors">展覽論述</a>
+        <a href="#gallery" class="hover:text-white transition-colors">跨界展區</a>
+        <a href="#spatial-concept" class="hover:text-white transition-colors">空間展示預覽</a>
+        <a href="#team" class="hover:text-white transition-colors">策展團隊</a>
+      </nav>
+
+      <!-- Right Controls: Ambient Sound & Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Ambient Sound Toggle (Web Audio API) -->
+        <button
+          id="soundToggleBtn"
+          type="button"
+          aria-label="切換環境音效"
+          class="flex items-center gap-2.5 px-3.5 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 hover:border-cyan-400/50 text-xs font-mono text-slate-200 transition-all cursor-pointer"
+        >
+          <span id="eqVisualizer" class="flex items-end gap-[2px] h-3.5 w-4">
+            <span class="eq-bar-1 w-[2px] h-1 bg-cyan-400 rounded-full"></span>
+            <span class="eq-bar-2 w-[2px] h-2 bg-violet-400 rounded-full"></span>
+            <span class="eq-bar-3 w-[2px] h-1.5 bg-emerald-400 rounded-full"></span>
+            <span class="eq-bar-4 w-[2px] h-1 bg-rose-400 rounded-full"></span>
+          </span>
+          <span id="soundLabel" class="hidden sm:inline">環境音效 OFF</span>
+          <span id="soundLabelMobile" class="sm:hidden">音效</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="開啟選單"
+          class="md:hidden p-2 rounded-lg border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#080c17]/95 backdrop-blur-xl px-4 py-4 space-y-2">
+      <a href="#statement" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-white/10">展覽論述</a>
+      <a href="#gallery" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-white/10">跨界展區</a>
+      <a href="#spatial-concept" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-white/10">空間展示預覽</a>
+      <a href="#team" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-white/10">策展團隊</a>
+    </div>
+  </header>
+
+  <!-- =========================================
+       2. HERO SECTION (Interactive Canvas)
+       ========================================= -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+    <!-- Interactive Generative Wave & Particle Canvas -->
+    <canvas id="heroCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+    <!-- Gradient Vignette Overlay for Text Legibility -->
+    <div class="absolute inset-0 bg-gradient-to-b from-[#06080f]/40 via-transparent to-[#06080f] pointer-events-none"></div>
+
+    <!-- Hero Foreground Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-20">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/15 bg-white/5 backdrop-blur-md text-xs font-mono text-cyan-300 tracking-widest mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+        2026 當AI遇見生成藝術 ‧ 期末跨領域線上展
+      </div>
+
+      <h1 class="text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-white mb-5 drop-shadow-[0_0_30px_rgba(0,240,255,0.2)]">
+        脈動與頻率
+      </h1>
+
+      <p class="font-display text-sm sm:text-lg lg:text-xl tracking-[0.22em] text-slate-300 uppercase mb-8">
+        PULSE &amp; FREQUENCY — 2026 當AI遇見生成藝術 期末線上展
+      </p>
+
+      <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-400 leading-relaxed mb-10">
+        當機電訊號、地景洋流、聲波共振、社會脈動與生理節律在程式碼中交會，<br class="hidden sm:inline" />
+        五種截然不同的學科思維，透過 Processing 與 AI 演算法共譜一場流動的數位交響。
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href="#gallery"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-semibold text-sm sm:text-base tracking-wide hover:shadow-[0_0_30px_rgba(0,240,255,0.45)] hover:scale-[1.02] transition-all"
+        >
+          進入展場 Enter Exhibition
+        </a>
+        <a
+          href="#statement"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-white/20 bg-white/5 backdrop-blur-md text-white text-sm sm:text-base hover:bg-white/10 transition-all"
+        >
+          閱讀展覽論述
+        </a>
+      </div>
+
+      <!-- 5-Discipline Frequency Spectrum Bar -->
+      <div class="mt-16 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-5 gap-4 max-w-4xl mx-auto text-left">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#00f0ff] shadow-[0_0_10px_#00f0ff]"></span>
+          <div>
+            <div class="text-xs font-medium text-white">機電系</div>
+            <div class="font-mono text-[10px] text-slate-400">60.0 Hz 訊號</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#10b981] shadow-[0_0_10px_#10b981]"></span>
+          <div>
+            <div class="text-xs font-medium text-white">地理系</div>
+            <div class="font-mono text-[10px] text-slate-400">0.012 Hz 地景</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#a855f7] shadow-[0_0_10px_#a855f7]"></span>
+          <div>
+            <div class="text-xs font-medium text-white">音樂系</div>
+            <div class="font-mono text-[10px] text-slate-400">440.0 Hz 聲波</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#f59e0b] shadow-[0_0_10px_#f59e0b]"></span>
+          <div>
+            <div class="text-xs font-medium text-white">公領系</div>
+            <div class="font-mono text-[10px] text-slate-400">1.45 Hz 社會</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 col-span-2 sm:col-span-1">
+          <span class="w-2 h-2 rounded-full bg-[#f43f5e] shadow-[0_0_10px_#f43f5e]"></span>
+          <div>
+            <div class="text-xs font-medium text-white">衛教系</div>
+            <div class="font-mono text-[10px] text-slate-400">1.20 Hz 節律</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Hint for Mouse Interaction -->
+      <div class="mt-10 font-mono text-[11px] text-slate-500 tracking-wider">
+        [ 移動滑鼠或觸控螢幕，與空間中的頻率波紋產生互動 ]
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       3. CURATORIAL STATEMENT (展覽論述)
+       ========================================= -->
+  <section id="statement" class="relative py-24 sm:py-32 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Editorial Header & Text -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-16">
+        <div class="lg:col-span-4">
+          <div class="font-mono text-xs text-cyan-400 tracking-widest uppercase mb-3">
+            01 // Curatorial Statement
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight mb-4">
+            萬物皆有頻率，<br />演算法為其顯影
+          </h2>
+          <p class="font-mono text-xs text-slate-400 leading-relaxed">
+            EXHIBITION THEME ESSAY<br />
+            PROCESSING × GENERATIVE AI
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 space-y-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+          <p>
+            從微觀的心跳起伏、電子電路的震盪迴授，到宏觀的洋流季風、聲波和弦與社會思潮的擴散——我們所處的世界，本質上是一場永不停歇的<strong>「脈動與頻率」</strong>。這些規律隱藏在日常表象之下，看似各自獨立，卻共享著相似的數學韻律與動態結構。
+          </p>
+          <p>
+            在《當AI遇見生成藝術》這門課程中，我們五位來自<strong>機電、地理、音樂、公領與衛教</strong>五個不同科系的創作者，首次以 <strong>Processing</strong> 程式碼作為共同畫筆，並結合生成式 AI 進行靈感發散、演算法除錯與視覺協作。我們不再只是手動描繪靜態畫面，而是設計一套「規則與參數」，讓作品在螢幕中自行呼吸、演化與共振。
+          </p>
+          <p class="text-slate-400">
+            本線上展不僅呈現本學期的完整數位作品，更保留了每件作品背後的<strong>素描草圖、演算法思維與實體空間展示想像</strong>。邀請觀者穿梭於五種學科的頻率通道之間，感受理性運算與感性藝術交會時所激盪出的生命力。
+          </p>
+        </div>
+      </div>
+
+      <!-- 5 Interactive Discipline Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="disciplineCards">
+        <!-- Populated dynamically via JS so clicking filters the gallery -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       4. EXHIBITION GALLERY (跨界展區)
+       ========================================= -->
+  <section id="gallery" class="relative py-24 sm:py-32 border-t border-white/10 bg-[#080b14]/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="font-mono text-xs text-cyan-400 tracking-widest uppercase mb-3">
+            02 // Interdisciplinary Gallery
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">
+            跨界作品展區
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2">
+            點擊任一件作品卡片，即可開啟「完整作品、空間展示模擬、素描草圖與創作理念」四維度檢視。
+          </p>
+        </div>
+        <div class="font-mono text-xs text-slate-400 bg-white/5 border border-white/10 px-4 py-2 rounded-full self-start md:self-auto">
+          目前顯示：<span id="artworkCountDisplay" class="text-white font-semibold">10</span> 件原型作品
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div id="filterBar" class="flex flex-wrap items-center gap-2.5 mb-10">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Artwork Grid -->
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically with live generative Canvas cards -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       5. SPATIAL EXHIBITION CONCEPT (空間展示預覽)
+       ========================================= -->
+  <section id="spatial-concept" class="relative py-24 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-white/10 bg-gradient-to-br from-[#0e1425] to-[#080b14] p-8 sm:p-12 overflow-hidden relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <div class="font-mono text-xs text-cyan-400 tracking-widest uppercase">
+              03 // Spatial Placement Preview
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">
+              從螢幕走向實體空間：<br />雙模式展場置放模擬
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              生成藝術不應只停留在電腦視窗裡。為了回應「作品如何置放在空間」的策展思考，本網站為每件作品皆內建了<strong>虛擬美術館空間模擬器</strong>。
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-400">
+              <li class="flex items-start gap-2.5">
+                <span class="text-cyan-400 font-mono mt-0.5">01.</span>
+                <span><strong class="text-slate-200">大型牆面投影 (Projection Wall)</strong>：適合高動態、沉浸式粒子與流動地景作品，搭配暗房投射光暈。</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-cyan-400 font-mono mt-0.5">02.</span>
+                <span><strong class="text-slate-200">燈箱畫框展示 (Lightbox Frame)</strong>：適合精密幾何、頻譜圖紋與節律切片，呈現美術館精緻裝裱感。</span>
+              </li>
+            </ul>
+            <div class="pt-2">
+              <button
+                type="button"
+                id="openSpatialDemoBtn"
+                class="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-medium transition-all cursor-pointer"
+              >
+                立即體驗空間展示模擬 →
+              </button>
+            </div>
+          </div>
+
+          <!-- Mini Preview Visual -->
+          <div class="lg:col-span-6">
+            <div class="gallery-room rounded-2xl border border-white/10 h-64 sm:h-72 flex items-center justify-center relative" style="--accent-glow: rgba(0, 240, 255, 0.25);">
+              <div class="gallery-spotlight"></div>
+              <div class="relative z-10 w-3/5 aspect-[16/10] rounded-sm overflow-hidden border border-white/15 shadow-[0_0_45px_rgba(0,240,255,0.28)] -translate-y-3 bg-slate-950">
+                <canvas id="spatialPreviewMiniCanvas" class="w-full h-full block"></canvas>
+              </div>
+              <div class="gallery-floor">
+                <div class="floor-reflection"></div>
+              </div>
+              <!-- Human Silhouette for Scale -->
+              <svg class="absolute bottom-[10%] right-[14%] h-24 sm:h-28 text-slate-950/90 z-20 drop-shadow-[0_0_6px_rgba(255,255,255,0.12)]" viewBox="0 0 64 160" fill="currentColor">
+                <circle cx="32" cy="18" r="11" />
+                <path d="M18 36 C18 31 46 31 46 36 L50 86 L42 86 L40 156 L33 156 L32 104 L31 156 L24 156 L22 86 L14 86 Z" />
+              </svg>
+              <div class="absolute bottom-3 left-4 z-20 font-mono text-[10px] text-slate-400 bg-black/50 px-2.5 py-1 rounded-md border border-white/10">
+                SCALE 1:25 ‧ GALLERY WALL PROJECTION
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       6. CURATORIAL TEAM & FOOTER (策展團隊)
+       ========================================= -->
+  <footer id="team" class="border-t border-white/10 bg-[#05070d] pt-20 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <div class="font-mono text-xs text-cyan-400 tracking-widest uppercase mb-3">
+          04 // Curatorial Team
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">策展與創作團隊</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-16">
+        <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.02]">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#00f0ff]/15 text-[#00f0ff]">機電系大四</span>
+            <span class="font-mono text-[10px] text-slate-500">TECH LEAD</span>
+          </div>
+          <div class="text-white font-semibold mb-1">網頁架構與技術總監</div>
+          <p class="text-xs text-slate-400 leading-relaxed">網站系統開發、互動畫布整合、Processing 訊號作品創作。</p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.02]">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#10b981]/15 text-[#10b981]">地理系大三</span>
+            <span class="font-mono text-[10px] text-slate-500">VISUAL / UX</span>
+          </div>
+          <div class="text-white font-semibold mb-1">視覺美術與空間動線</div>
+          <p class="text-xs text-slate-400 leading-relaxed">介面配色規劃、展場空間視覺、地景與洋流生成作品。</p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.02]">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#a855f7]/15 text-[#a855f7]">音樂系大二</span>
+            <span class="font-mono text-[10px] text-slate-500">AUDIO / MEDIA</span>
+          </div>
+          <div class="text-white font-semibold mb-1">聽覺設計與動態錄製</div>
+          <p class="text-xs text-slate-400 leading-relaxed">展場環境配樂設計、作品動態剪輯、聲波共振視覺化。</p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.02]">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#f59e0b]/15 text-[#f59e0b]">公領系大二</span>
+            <span class="font-mono text-[10px] text-slate-500">CURATOR / PM</span>
+          </div>
+          <div class="text-white font-semibold mb-1">策展論述與專案統籌</div>
+          <p class="text-xs text-slate-400 leading-relaxed">主題論述撰寫、文案風格統一、社會脈動運算創作。</p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.02]">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#f43f5e]/15 text-[#f43f5e]">衛教系大一</span>
+            <span class="font-mono text-[10px] text-slate-500">QA / ARCHIVE</span>
+          </div>
+          <div class="text-white font-semibold mb-1">素材歸檔與品質把關</div>
+          <p class="text-xs text-slate-400 leading-relaxed">展品資料核對、跨裝置測試、生理節律生成藝術創作。</p>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Prototype Note -->
+      <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div class="font-mono">
+          © 2026 《脈動與頻率》 PULSE &amp; FREQUENCY — 當AI遇見生成藝術 期末線上展
+        </div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 font-mono text-[11px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          Prototype v1.0 ‧ 供組員討論與替換正式作品素材使用
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       7. ARTWORK DETAIL MODAL (4-Tab Inspector)
+       ========================================= -->
+  <div
+    id="artworkModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-6 bg-black/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative w-full max-w-5xl max-h-[92vh] flex flex-col rounded-2xl border border-white/15 bg-[#0b101d] shadow-2xl overflow-hidden">
+      <!-- Modal Top Header -->
+      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/10 bg-[#0d1323]">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="modalArtworkId" class="font-mono text-xs px-2.5 py-1 rounded-md bg-white/10 text-cyan-300 shrink-0">PF-01</span>
+          <div class="min-w-0">
+            <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-white truncate">作品名稱</h3>
+            <p id="modalSubtitle" class="font-mono text-[11px] text-slate-400 truncate">English Title ‧ 創作者</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modalPrevBtn" type="button" title="上一件作品" class="p-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/15 text-slate-300 transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+          </button>
+          <button id="modalNextBtn" type="button" title="下一件作品" class="p-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/15 text-slate-300 transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </button>
+          <button id="modalCloseBtn" type="button" title="關閉視窗" class="p-2 rounded-lg border border-white/10 bg-white/5 hover:bg-rose-500/20 hover:border-rose-500/40 text-slate-300 hover:text-rose-200 transition-colors cursor-pointer ml-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Tab Navigation Bar -->
+      <div class="flex overflow-x-auto border-b border-white/10 bg-[#090d18] px-4 sm:px-6 gap-1 sm:gap-2 shrink-0">
+        <button data-tab="artwork" class="modal-tab-btn px-4 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+          01. 完整作品
+        </button>
+        <button data-tab="spatial" class="modal-tab-btn px-4 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+          02. 空間展示方式
+        </button>
+        <button data-tab="sketches" class="modal-tab-btn px-4 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+          03. 素描草圖
+        </button>
+        <button data-tab="concept" class="modal-tab-btn px-4 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+          04. 創作理念
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6">
+
+        <!-- TAB 1: 完整作品 (Live Generative Canvas + Metadata) -->
+        <div id="tab-artwork" class="modal-tab-panel space-y-6">
+          <div class="relative rounded-xl overflow-hidden border border-white/10 bg-[#05070e] aspect-[16/10] w-full">
+            <canvas id="modalLiveCanvas" class="w-full h-full block"></canvas>
+            <div class="absolute top-3 left-3 flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md border border-white/10 font-mono text-[10px] text-emerald-300 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                PROCESSING LIVE PREVIEW
+              </span>
+            </div>
+            <button
+              id="togglePauseCanvasBtn"
+              type="button"
+              class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-black/65 hover:bg-black/85 backdrop-blur-md border border-white/15 font-mono text-[11px] text-slate-200 cursor-pointer"
+            >
+              ⏸ 暫停動態
+            </button>
+          </div>
+
+          <!-- Metadata Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+              <div class="font-mono text-[10px] text-slate-400 uppercase mb-1">創作者 / 科系</div>
+              <div id="metaAuthor" class="text-sm font-medium text-white">--</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+              <div class="font-mono text-[10px] text-slate-400 uppercase mb-1">使用工具</div>
+              <div id="metaTools" class="text-sm font-medium text-white">--</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+              <div class="font-mono text-[10px] text-slate-400 uppercase mb-1">頻率特徵</div>
+              <div id="metaFreq" class="font-mono text-sm font-medium text-cyan-300">--</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+              <div class="font-mono text-[10px] text-slate-400 uppercase mb-1">建議展示尺寸</div>
+              <div id="metaDimensions" class="font-mono text-sm font-medium text-white">--</div>
+            </div>
+          </div>
+
+          <!-- Keywords -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-xs text-slate-400 mr-1">演算法關鍵字：</span>
+            <div id="metaKeywords" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: 空間展示方式 (Virtual Museum Room Mockup) -->
+        <div id="tab-spatial" class="modal-tab-panel hidden space-y-5">
+          <!-- Display Mode Switcher -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm text-slate-400">
+              模擬作品置放於實體暗房美術館之視覺比例與光影效果：
+            </p>
+            <div class="inline-flex p-1 rounded-xl bg-white/5 border border-white/10 self-start">
+              <button
+                type="button"
+                id="modeProjectionBtn"
+                class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-400/40"
+              >
+                大型牆面投影
+              </button>
+              <button
+                type="button"
+                id="modeLightboxBtn"
+                class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-400 hover:text-white border border-transparent"
+              >
+                燈箱畫框展示
+              </button>
+            </div>
+          </div>
+
+          <!-- Realistic Dark Gallery Room Mockup -->
+          <div id="spatialRoomContainer" class="gallery-room rounded-2xl border border-white/10 h-[320px] sm:h-[420px] flex items-center justify-center relative">
+            <div class="gallery-spotlight"></div>
+
+            <!-- Mounted / Projected Artwork Frame -->
+            <div id="spatialArtworkFrame" class="spatial-frame-projection relative z-10 rounded-sm overflow-hidden bg-slate-950">
+              <canvas id="modalSpatialCanvas" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- Wall Placard (Museum Label) -->
+            <div class="hidden sm:block absolute bottom-[34%] right-[12%] z-10 w-16 p-1.5 bg-white/90 text-slate-900 rounded-[2px] shadow-md opacity-85">
+              <div class="h-1 w-10 bg-slate-800 mb-1"></div>
+              <div class="h-0.5 w-12 bg-slate-400 mb-0.5"></div>
+              <div class="h-0.5 w-8 bg-slate-400"></div>
+            </div>
+
+            <!-- Gallery Floor & Reflection -->
+            <div class="gallery-floor">
+              <div class="floor-reflection"></div>
+            </div>
+
+            <!-- Human Silhouette for Realistic Scale -->
+            <svg class="absolute bottom-[9%] left-[12%] sm:left-[15%] h-32 sm:h-40 text-slate-950/90 z-20 drop-shadow-[0_0_8px_rgba(255,255,255,0.1)]" viewBox="0 0 64 160" fill="currentColor" aria-hidden="true">
+              <circle cx="32" cy="18" r="11" />
+              <path d="M18 36 C18 31 46 31 46 36 L50 86 L42 86 L40 156 L33 156 L32 104 L31 156 L24 156 L22 86 L14 86 Z" />
+            </svg>
+
+            <!-- Scale HUD Tag -->
+            <div id="spatialScaleTag" class="absolute bottom-3 right-4 z-20 font-mono text-[10px] text-slate-300 bg-black/60 px-3 py-1 rounded-md border border-white/10">
+              MODE: PROJECTION WALL ‧ 320 × 200 cm
+            </div>
+          </div>
+
+          <!-- Spatial Placement Description -->
+          <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+            <div class="font-mono text-xs text-cyan-400 mb-1.5">空間配置說明 // SPATIAL NOTE</div>
+            <p id="modalSpatialNote" class="text-sm text-slate-300 leading-relaxed">--</p>
+          </div>
+        </div>
+
+        <!-- TAB 3: 素描草圖 (Sketches & Iteration Process) -->
+        <div id="tab-sketches" class="modal-tab-panel hidden space-y-5">
+          <div class="flex items-center justify-between">
+            <p class="text-xs sm:text-sm text-slate-400">
+              記錄從手繪構圖、演算法參數實驗到最終定稿的視覺演化過程（正式版可替換為各位的掃描手繪草圖）：
+            </p>
+          </div>
+          <div id="sketchesContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Populated dynamically with architectural SVG sketches -->
+          </div>
+        </div>
+
+        <!-- TAB 4: 創作理念 (Creative Concept) -->
+        <div id="tab-concept" class="modal-tab-panel hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 space-y-5">
+              <div>
+                <div class="font-mono text-xs text-cyan-400 tracking-wider uppercase mb-2">01 // 創作理念與學科連結</div>
+                <p id="conceptMain" class="text-sm sm:text-base text-slate-200 leading-relaxed">--</p>
+              </div>
+              <div class="pt-4 border-t border-white/10">
+                <div class="font-mono text-xs text-cyan-400 tracking-wider uppercase mb-2">02 // Processing 與 AI 協作歷程</div>
+                <p id="conceptProcess" class="text-sm sm:text-base text-slate-300 leading-relaxed">--</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 space-y-4">
+              <div class="p-5 rounded-xl bg-white/[0.03] border border-white/10 space-y-3">
+                <div class="font-mono text-xs text-slate-400 uppercase">作品檔案規格</div>
+                <div class="space-y-2 text-xs">
+                  <div class="flex justify-between py-1.5 border-b border-white/5">
+                    <span class="text-slate-400">開發環境</span>
+                    <span class="font-mono text-slate-200">Processing 4.3</span>
+                  </div>
+                  <div class="flex justify-between py-1.5 border-b border-white/5">
+                    <span class="text-slate-400">畫面幀率</span>
+                    <span class="font-mono text-slate-200">60 FPS</span>
+                  </div>
+                  <div class="flex justify-between py-1.5 border-b border-white/5">
+                    <span class="text-slate-400">互動模式</span>
+                    <span class="font-mono text-slate-200">即時運算 / 參數驅動</span>
+                  </div>
+                  <div class="flex justify-between py-1.5">
+                    <span class="text-slate-400">展區歸屬</span>
+                    <span id="conceptDeptBadge" class="font-mono text-cyan-300">--</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       JAVASCRIPT: Data, Generative Engines, Audio & UI
+       ========================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------
+         1. EXHIBITION DATA MODEL
+         ----------------------------------------- */
+      const DEPARTMENTS = [
+        {
+          id: 'mechatronics',
+          name: '機電系',
+          grade: '大四',
+          theme: '訊號與控制',
+          enTheme: 'Signals & Feedback',
+          freq: '60.0 Hz',
+          color: '#00f0ff',
+          glow: 'rgba(0, 240, 255, 0.28)',
+          desc: '以迴授控制、示波器波形與機械向量場，將精準的工程訊號轉譯為具秩序感的動態美學。'
+        },
+        {
+          id: 'geography',
+          name: '地理系',
+          grade: '大三',
+          theme: '地景與洋流',
+          enTheme: 'Terrain & Currents',
+          freq: '0.012 Hz',
+          color: '#10b981',
+          glow: 'rgba(16, 185, 129, 0.28)',
+          desc: '透過等高線地形與流體粒子模擬，捕捉洋流、氣候與地表經過漫長時間推演的空間頻率。'
+        },
+        {
+          id: 'music',
+          name: '音樂系',
+          grade: '大二',
+          theme: '聲波與共振',
+          enTheme: 'Soundwaves & Rhythm',
+          freq: '440.0 Hz',
+          color: '#a855f7',
+          glow: 'rgba(168, 85, 247, 0.28)',
+          desc: '將泛音列、節拍與克拉尼駐波視覺化，讓聽覺中的和聲共振在二維平面上具象成形。'
+        },
+        {
+          id: 'civic',
+          name: '公領系',
+          grade: '大二',
+          theme: '社會脈動',
+          enTheme: 'Social Resonance',
+          freq: '1.45 Hz',
+          color: '#f59e0b',
+          glow: 'rgba(245, 158, 11, 0.28)',
+          desc: '以群體節點網絡與意見流向，描繪個體互動如何匯聚成公共議題的擴散與社會共振。'
+        },
+        {
+          id: 'health',
+          name: '衛教系',
+          grade: '大一',
+          theme: '生理節律',
+          enTheme: 'Biological Rhythms',
+          freq: '1.20 Hz',
+          color: '#f43f5e',
+          glow: 'rgba(244, 63, 94, 0.28)',
+          desc: '聚焦於心電脈搏、呼吸循環與晝夜節律，探索人體最私密卻恆常跳動的生命頻率。'
+        }
+      ];
+
+      const ARTWORKS = [
+        // --- 機電系 (2 works) ---
+        {
+          id: 'PF-01',
+          deptId: 'mechatronics',
+          title: '相位鎖定：PID 迴授示波',
+          enTitle: 'Phase-Locked Feedback',
+          author: '機電系大四 ‧ 創作者 A',
+          tools: 'Processing 4 / Trigonometry / AI Co-Coding',
+          freq: '60.0 Hz ‧ Harmonic Ratio 3:4',
+          dimensions: '320 × 200 cm (牆面投影)',
+          algoType: 'oscilloscope',
+          keywords: ['利薩茹曲線', '迴授控制', '相位差', '餘暉軌跡'],
+          spatialNote: '建議採用大型暗房牆面投影，搭配低頻嗡鳴環境音。觀者站在投影正前方約 2.5 公尺處，可感受到電子訊號包覆視野的精密震盪感。',
+          conceptMain: '在機電控制系統中，系統透過不斷偵測誤差並進行「迴授校正」來維持穩定。這件作品將示波器上的利薩茹（Lissajous）波形與阻尼震盪結合，當系統接近平衡卻又保有微小擾動時，電子訊號便展現出近似有機生命體的優雅律動。',
+          conceptProcess: '最初在 Processing 中手寫基礎正弦波疊加，接著與 AI 討論如何引入二階控制系統的阻尼係數（Damping Ratio）來控制線條發散與收斂的節奏，並加入殘影緩衝層（Alpha Trail）營造傳統螢光示波器的視覺質感。',
+          sketches: [
+            { stage: 'DRAFT 01', title: '雙軸波形構圖草圖', note: '設定 X/Y 軸頻率比 3:4，規劃中心對稱的軌跡邊界。', svgType: 'lissajous' },
+            { stage: 'DRAFT 02', title: '阻尼參數與雜訊測試', note: '測試不同阻尼比對線條收束速度的影響，加入微幅高頻雜訊。', svgType: 'waveParam' },
+            { stage: 'FINAL', title: '光暈圖層與節奏定稿', note: '疊加三層不同粗細的青色線條，模擬示波器餘暉與發光感。', svgType: 'finalGrid' }
+          ]
+        },
+        {
+          id: 'PF-02',
+          deptId: 'mechatronics',
+          title: '致動器矩陣：向量場同步',
+          enTitle: 'Actuator Vector Matrix',
+          author: '機電系大四 ‧ 創作者 A',
+          tools: 'Processing 4 / Vector Field / Perlin Noise',
+          freq: '12.5 Hz ‧ Pulse Width',
+          dimensions: '180 × 135 cm (燈箱畫框)',
+          algoType: 'servoGrid',
+          keywords: ['伺服馬達矩陣', '向量場', '同步脈衝', '極簡幾何'],
+          spatialNote: '適合以高對比 LED 燈箱或無邊框高解析顯示器懸掛於展牆，展現機械結構整齊劃一的精密秩序。',
+          conceptMain: '靈感來自多軸伺服馬達陣列在啟動校正時的同步旋轉。畫面中數百個微小的機械指針各自受到局部磁場波紋影響，當脈衝波掃過矩陣時，冰冷的零件群組彷彿擁有了集體意識。',
+          conceptProcess: '運用 Processing 建立二維網格陣列，每個節點透過 `atan2()` 計算指向角度。透過 AI 協助優化相位傳遞公式，使波紋能在斜對角與放射狀兩種模式之間平滑切換。',
+          sketches: [
+            { stage: 'DRAFT 01', title: '矩陣座標與指針比例', note: '定義 16×10 機械單元間距與指針旋轉軸心。', svgType: 'matrix' },
+            { stage: 'DRAFT 02', title: '脈衝波傳遞路徑', note: '草擬由左上往右下推進的相位延遲波前。', svgType: 'waveParam' },
+            { stage: 'FINAL', title: '動態色溫映射定稿', note: '依角速度大小改變指針亮度，突顯能量集中區域。', svgType: 'finalGrid' }
+          ]
+        },
+
+        // --- 地理系 (2 works) ---
+        {
+          id: 'PF-03',
+          deptId: 'geography',
+          title: '呼吸的等高線：地形演化切片',
+          enTitle: 'Breathing Contours',
+          author: '地理系大三 ‧ 創作者 B',
+          tools: 'Processing 4 / 3D Perlin Noise / GIS Inspiration',
+          freq: '0.012 Hz ‧ Geological Cycle',
+          dimensions: '300 × 190 cm (牆面投影)',
+          algoType: 'contours',
+          keywords: ['等高線', '柏林雜訊', '地景抬升', '空間圖層'],
+          spatialNote: '建議以大面積橫幅牆面投影呈現，讓觀者如同俯瞰一張正在緩慢板塊運動與呼吸的發光地形圖。',
+          conceptMain: '在人類的時間尺度下，山脈與谷地看似靜止不動；但若將時間拉長至數萬年，地景其實如同海面般不斷起伏。本作借用地理學的等高線語彙，將緩慢的地質頻率壓縮進數秒的動態循環之中。',
+          conceptProcess: '以 Processing 的 `noise()` 函數生成連續高程場，再透過 AI 協助撰寫等高線切層與平滑曲線演算法，以深邃祖母綠與青綠漸層區分不同海拔高度。',
+          sketches: [
+            { stage: 'DRAFT 01', title: '地形剖面與高程分級', note: '手繪三座虛擬山脊的高程分布與等高線間距。', svgType: 'contour' },
+            { stage: 'DRAFT 02', title: '時間軸 Z 值漂移測試', note: '將 3D Noise 的 Z 軸綁定時間，觀察等高線閉合與分裂。', svgType: 'waveParam' },
+            { stage: 'FINAL', title: '色彩高程帶定稿', note: '高海拔採用亮翠綠線條，低谷融入深海藍黑背景。', svgType: 'finalGrid' }
+          ]
+        },
+        {
+          id: 'PF-04',
+          deptId: 'geography',
+          title: '黑潮微粒：洋流向量軌跡',
+          enTitle: 'Kuroshio Particle Drift',
+          author: '地理系大三 ‧ 創作者 B',
+          tools: 'Processing 4 / Flow Field / Particle System',
+          freq: '0.08 Hz ‧ Ocean Current',
+          dimensions: '280 × 175 cm (牆面投影)',
+          algoType: 'currents',
+          keywords: ['流場模擬', '粒子系統', '洋流循環', '軌跡殘影'],
+          spatialNote: '適合置放於轉角暗房空間進行投影，粒子流線能自然引導觀者的視線與步行方向。',
+          conceptMain: '台灣東岸的黑潮不僅調節氣候，更牽動整個西太平洋的生態脈動。作品以數百道發光微粒模擬洋流流場，在看似隨機的渦流與交會中，展現自然界宏大而穩定的循環秩序。',
+          conceptProcess: '利用 Processing 建立粒子類別（Particle Class）與流場陣列，並透過 AI 輔助調整粒子壽命、速度阻尼與流線透明疊加，讓畫面呈現如海圖水墨般的流動層次。',
+          sketches: [
+            { stage: 'DRAFT 01', title: '主流道與渦流結構草圖', note: '標記台灣東側主流方向與周邊次級旋轉渦流。', svgType: 'flow' },
+            { stage: 'DRAFT 02', title: '粒子密度與尾跡長度', note: '測試 300 至 800 顆粒子在 60FPS 下的最佳視覺平衡。', svgType: 'matrix' },
+            { stage: 'FINAL', title: '深海螢光色盤定稿', note: '以翡翠綠與海青色微粒交錯，營造深海流體光澤。', svgType: 'finalGrid' }
+          ]
+        },
+
+        // --- 音樂系 (2 works) ---
+        {
+          id: 'PF-05',
+          deptId: 'music',
+          title: 'A4 = 440Hz：泛音列共振環',
+          enTitle: 'Overtone Resonance Rings',
+          author: '音樂系大二 ‧ 創作者 C',
+          tools: 'Processing 4 / Polar Coordinates / Audio Math',
+          freq: '440.0 Hz ‧ Harmonic Series',
+          dimensions: '160 × 160 cm (燈箱畫框)',
+          algoType: 'harmonicRings',
+          keywords: ['泛音列', '極座標波形', '同心共振', '聽覺視覺化'],
+          spatialNote: '建議搭配展場耳機或定向喇叭以燈箱畫框展示，讓觀者在聆聽純音泛音的同時，凝視中心擴散的聲波紋理。',
+          conceptMain: '每一個樂音都不是單一頻率，而是由基音與無數整數倍泛音疊加而成的豐富結構。作品將極座標上的同心圓轉化為振動的琴弦，呈現大三度、純五度與八度音程交織時的和諧共振。',
+          conceptProcess: '將音樂聲學中的泛音頻率比（1:2:3:4:5）寫入 Processing 的極座標半徑變動公式中，並與 AI 共同微調相位偏移與紫色漸層發光效果，使畫面如聲波在黑暗中迴盪。',
+          sketches: [
+            { stage: 'DRAFT 01', title: '泛音同心圓分層草圖', note: '規劃由內而外對應基音至第六泛音的圓環半徑。', svgType: 'rings' },
+            { stage: 'DRAFT 02', title: '極座標振幅調變', note: '疊加多組 sin(n*theta) 波形，檢視節點對稱性。', svgType: 'waveParam' },
+            { stage: 'FINAL', title: '紫羅蘭聲場配色定稿', note: '加入微光粒子與呼吸感律動，呼應樂句強弱起伏。', svgType: 'finalGrid' }
+          ]
+        },
+        {
+          id: 'PF-06',
+          deptId: 'music',
+          title: '克拉尼聲景：駐波幾何圖騰',
+          enTitle: 'Chladni Standing Geometry',
+          author: '音樂系大二 ‧ 創作者 C',
+          tools: 'Processing 4 / Chladni Equation / Generative AI',
+          freq: '528.0 Hz ‧ Standing Wave',
+          dimensions: '200 × 150 cm (燈箱畫框)',
+          algoType: 'chladni',
+          keywords: ['克拉尼圖形', '駐波干涉', '對稱幾何', '音頻轉換'],
+          spatialNote: '適合作為高對比方形或矩形燈箱展示，如同將無形的樂器共鳴板瞬間定格為建築般的幾何浮雕。',
+          conceptMain: '當小提琴弓拉過灑滿細沙的金屬板，特定頻率會讓細沙聚集在振動為零的「節線」上，形成令人驚嘆的克拉尼圖騰。本作以演算法重現此物理聲學現象，展現聲音本身內蘊的幾何建築美。',
+          conceptProcess: '透過 AI 協助推導簡化版二維駐波方程式 `cos(n*π*x)*cos(m*π*y) - cos(m*π*x)*cos(n*π*y)`，在 Processing 中讓參數 (n, m) 隨時間緩慢過渡，實現不同音高之間的幾何形變。',
+          sketches: [
+            { stage: 'DRAFT 01', title: '金屬板節線對稱草圖', note: '記錄 (n=3, m=5) 與 (n=2, m=7) 的經典駐波圖紋。', svgType: 'chladni' },
+            { stage: 'DRAFT 02', title: '參數漸變插值測試', note: '使用 lerp() 平滑切換不同頻率模態，避免畫面突兀跳動。', svgType: 'matrix' },
+            { stage: 'FINAL', title: '點陣沙粒質感定稿', note: '以微光點陣描繪節線，呈現細沙震動聚集的微觀美感。', svgType: 'finalGrid' }
+          ]
+        },
+
+        // --- 公領系 (2 works) ---
+        {
+          id: 'PF-07',
+          deptId: 'civic',
+          title: '公共共振：群體節點網絡',
+          enTitle: 'Civic Resonance Network',
+          author: '公領系大二 ‧ 創作者 D',
+          tools: 'Processing 4 / Graph Theory / Signal Propagation',
+          freq: '1.45 Hz ‧ Consensus Wave',
+          dimensions: '300 × 190 cm (牆面投影)',
+          algoType: 'socialNodes',
+          keywords: ['社會網絡', '訊號擴散', '群體互動', '同溫層與橋接'],
+          spatialNote: '建議以大型牆面投影展示，讓觀者遠觀整體社會網絡的脈動，近看單一節點之間資訊傳遞的微光連線。',
+          conceptMain: '一個公共議題如何從少數人的發聲，逐步演變成整個社會的關注？作品以動態節點象徵公民個體，當某個節點發出訊號脈衝，相鄰連線便會被點亮並向外擴散，視覺化人際網絡中的共鳴與連結。',
+          conceptProcess: '在 Processing 中建構節點距離連線演算法，並請 AI 協助設計「脈衝擴散波（Ripple Activation）」邏輯，使能量波掃過時連線會由暗琥珀色瞬間轉為明亮金黃。',
+          sketches: [
+            { stage: 'DRAFT 01', title: '社群聚落與橋接節點', note: '草擬多中心社群分布與跨群體連結的關鍵橋接點。', svgType: 'network' },
+            { stage: 'DRAFT 02', title: '訊號傳播半徑測試', note: '設定擴散波速度與節點冷卻時間，模擬輿論起伏。', svgType: 'waveParam' },
+            { stage: 'FINAL', title: '暖金光暈層次定稿', note: '以溫暖琥珀色象徵公民對話的溫度與能量傳遞。', svgType: 'finalGrid' }
+          ]
+        },
+        {
+          id: 'PF-08',
+          deptId: 'civic',
+          title: '集體思潮：多聲道流動絲帶',
+          enTitle: 'Collective Currents',
+          author: '公領系大二 ‧ 創作者 D',
+          tools: 'Processing 4 / Spline Curves / Phase Modulation',
+          freq: '0.65 Hz ‧ Cultural Shift',
+          dimensions: '260 × 160 cm (牆面投影)',
+          algoType: 'opinionFlow',
+          keywords: ['時代思潮', '匯流與分歧', '貝茲絲帶', '群體動力'],
+          spatialNote: '適合水平寬幅投影於展場廊道牆面，流暢的金色絲帶與觀者移動方向呼應，象徵歷史與思潮的推進。',
+          conceptMain: '社會的價值觀從來不是單一鐵板，而是無數股多元聲音彼此交錯、時而分歧、時而匯聚的動態河流。本作以層疊的發光波形絲帶，隱喻民主社會中多元觀點共存共舞的律動。',
+          conceptProcess: '運用 Processing 的 `curveVertex()` 繪製多條相依卻保有獨立相位差的波浪線，透過 AI 協助調整噪音權重與色階分布，讓線條在畫面中央產生戲劇性的交會與展開。',
+          sketches: [
+            { stage: 'DRAFT 01', title: '思潮匯流與分岔草圖', note: '繪製多股線條由發散到收束再展開的視覺節奏。', svgType: 'flow' },
+            { stage: 'DRAFT 02', title: '相位差與透明度疊加', note: '調整 18 條絲帶的振幅差異，營造立體景深。', svgType: 'waveParam' },
+            { stage: 'FINAL', title: '琥珀暖光漸層定稿', note: '結合暖金與橘紅微光，呈現厚實且流動的視覺張力。', svgType: 'finalGrid' }
+          ]
+        },
+
+        // --- 衛教系 (2 works) ---
+        {
+          id: 'PF-09',
+          deptId: 'health',
+          title: '72 BPM：生命心電脈動',
+          enTitle: '72 BPM Vital Pulse',
+          author: '衛教系大一 ‧ 創作者 E',
+          tools: 'Processing 4 / PQRST Wave Math / Glow Shader',
+          freq: '1.20 Hz ‧ 72 BPM',
+          dimensions: '220 × 140 cm (燈箱畫框)',
+          algoType: 'ecgPulse',
+          keywords: ['心電圖波形', '生命徵象', '心跳節律', '玫瑰紅光暈'],
+          spatialNote: '適合以精緻暗黑燈箱展示於靜謐展區，搭配每分鐘 72 下的穩定節奏，提醒觀者覺察自身正在跳動的生命。',
+          conceptMain: '在衛教與健康促進的視角裡，最珍貴的頻率就在我們胸口——成人靜止時約 72 BPM 的穩定心跳。作品將醫療儀器上冷冰冰的心電圖（ECG）波形轉化為溫潤綻放的玫瑰色光脈，重新詮釋健康的生命美學。',
+          conceptProcess: '先查閱標準 P-Q-R-S-T 心電波形的數學特徵，與 AI 共同將其轉化為 Processing 可即時運算的分段高斯函數，並加入隨每次 R 波高峰同步擴散的環形光暈。',
+          sketches: [
+            { stage: 'DRAFT 01', title: 'PQRST 心電波形拆解', note: '標註 P 波、QRS 複合波與 T 波的相對高度與時間比例。', svgType: 'ecg' },
+            { stage: 'DRAFT 02', title: '心跳光環同步觸發', note: '設定每次高峰觸發中心脈動光圈，強化生命感。', svgType: 'rings' },
+            { stage: 'FINAL', title: '生命玫瑰紅光暈定稿', note: '捨棄冰冷醫療綠，改採溫暖的玫瑰紅與珊瑚粉漸層。', svgType: 'finalGrid' }
+          ]
+        },
+        {
+          id: 'PF-10',
+          deptId: 'health',
+          title: '呼與吸：有機細胞舒張曼陀羅',
+          enTitle: 'Inhale / Exhale Mandala',
+          author: '衛教系大一 ‧ 創作者 E',
+          tools: 'Processing 4 / Polar Organic Form / Breathing Rhythm',
+          freq: '0.16 Hz ‧ 4-7-8 Breathing',
+          dimensions: '260 × 165 cm (牆面投影)',
+          algoType: 'breathOrb',
+          keywords: ['呼吸調節', '正念減壓', '有機幾何', '副交感節律'],
+          spatialNote: '建議以沉浸式大型投影置放於展場休憩區，觀者可坐於前方跟隨圖形的擴張與收縮調整呼吸，達到身心放鬆效果。',
+          conceptMain: '現代人常因壓力而陷入淺快呼吸，而「放慢呼吸頻率」正是衛教領域中最直接的自律神經調節法。本作以每分鐘約 6 次的深呼吸週期驅動多層有機花瓣幾何，邀請觀者與作品同步吸氣、吐氣。',
+          conceptProcess: '利用 Processing 繪製多層半透明極座標有機閉合曲線，透過 AI 協助設計非對稱的吸吐緩動函數（Ease-in-out），讓膨脹與收縮的節奏貼近真實人體肺部的舒張曲線。',
+          sketches: [
+            { stage: 'DRAFT 01', title: '多層花瓣細胞結構', note: '規劃 6 層交錯旋轉的有機閉合波形與中心核點。', svgType: 'rings' },
+            { stage: 'DRAFT 02', title: '吸吐時間曲線設計', note: '設定吸氣 4 秒、緩慢吐氣 6 秒的舒張週期函數。', svgType: 'waveParam' },
+            { stage: 'FINAL', title: '溫潤生物光感定稿', note: '疊加柔和玫瑰紅與暖紫半透明層，營造療癒沉浸氛圍。', svgType: 'finalGrid' }
+          ]
+        }
+      ];
+
+      /* -----------------------------------------
+         2. HELPER FUNCTIONS
+         ----------------------------------------- */
+      function getDept(deptId) {
+        return DEPARTMENTS.find(d => d.id === deptId) || DEPARTMENTS[0];
+      }
+
+      /* -----------------------------------------
+         3. WEB AUDIO API AMBIENT SOUND ENGINE
+         ----------------------------------------- */
+      let audioCtx = null;
+      let masterGain = null;
+      let isSoundPlaying = false;
+      let audioNodes = [];
+
+      function toggleAmbientSound() {
+        const btn = document.getElementById('soundToggleBtn');
+        const eq = document.getElementById('eqVisualizer');
+        const label = document.getElementById('soundLabel');
+        const labelMobile = document.getElementById('soundLabelMobile');
+
+        try {
+          if (!isSoundPlaying) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!audioCtx) {
+              audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+              audioCtx.resume();
+            }
+
+            masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            masterGain.gain.exponentialRampToValueAtTime(0.07, audioCtx.currentTime + 1.5);
+
+            // Warm Lowpass Filter
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(420, audioCtx.currentTime);
+
+            // Subtle LFO modulating the filter for a "breathing pulse"
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            lfo.frequency.setValueAtTime(0.18, audioCtx.currentTime);
+            lfoGain.gain.setValueAtTime(160, audioCtx.currentTime);
+            lfo.connect(lfoGain);
+            lfoGain.connect(filter.frequency);
+            lfo.start();
+
+            // Harmonious Ambient Chord Drone (A2, E3, B3)
+            const freqs = [110, 164.81, 246.94];
+            audioNodes = [lfo];
+
+            freqs.forEach((f, idx) => {
+              const osc = audioCtx.createOscillator();
+              const oscGain = audioCtx.createGain();
+              osc.type = idx === 0 ? 'sine' : 'triangle';
+              osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+              oscGain.gain.setValueAtTime(idx === 0 ? 0.5 : 0.22, audioCtx.currentTime);
+              osc.connect(oscGain);
+              oscGain.connect(filter);
+              osc.start();
+              audioNodes.push(osc);
+            });
+
+            filter.connect(masterGain);
+            masterGain.connect(audioCtx.destination);
+
+            isSoundPlaying = true;
+            eq.classList.add('eq-playing');
+            btn.classList.add('border-cyan-400/60', 'bg-cyan-500/10', 'text-cyan-200');
+            label.textContent = '環境音效 ON';
+            labelMobile.textContent = 'ON';
+          } else {
+            if (masterGain && audioCtx) {
+              masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+              masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), audioCtx.currentTime);
+              masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+              const nodesToStop = [...audioNodes];
+              setTimeout(() => {
+                nodesToStop.forEach(n => {
+                  try { n.stop(); } catch (e) {}
+                });
+              }, 650);
+            }
+            isSoundPlaying = false;
+            eq.classList.remove('eq-playing');
+            btn.classList.remove('border-cyan-400/60', 'bg-cyan-500/10', 'text-cyan-200');
+            label.textContent = '環境音效 OFF';
+            labelMobile.textContent = '音效';
+          }
+        } catch (err) {
+          console.error('Web Audio error:', err);
+        }
+      }
+
+      /* -----------------------------------------
+         4. HERO INTERACTIVE WAVE & PARTICLE CANVAS
+         ----------------------------------------- */
+      function initHeroCanvas() {
+        const canvas = document.getElementById('heroCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let width = 0, height = 0, dpr = 1;
+        let mouse = { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5 };
+        let t = 0;
+
+        const particles = Array.from({ length: 55 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: Math.random() * 1.8 + 0.6,
+          vx: (Math.random() - 0.5) * 0.0004,
+          vy: (Math.random() - 0.5) * 0.0004,
+          color: DEPARTMENTS[Math.floor(Math.random() * DEPARTMENTS.length)].color,
+          phase: Math.random() * Math.PI * 2
+        }));
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = canvas.clientWidth;
+          height = canvas.clientHeight;
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        function updatePointer(clientX, clientY) {
+          const rect = canvas.getBoundingClientRect();
+          mouse.targetX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+          mouse.targetY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+        }
+
+        window.addEventListener('mousemove', e => updatePointer(e.clientX, e.clientY));
+        window.addEventListener('touchmove', e => {
+          if (e.touches && e.touches[0]) {
+            updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+
+        const waves = [
+          { color: 'rgba(0, 240, 255, 0.35)', amp: 46, freq: 0.0045, speed: 0.018, offset: -40 },
+          { color: 'rgba(16, 185, 129, 0.25)', amp: 38, freq: 0.0032, speed: 0.012, offset: 15 },
+          { color: 'rgba(168, 85, 247, 0.30)', amp: 52, freq: 0.0052, speed: -0.015, offset: -10 },
+          { color: 'rgba(245, 158, 11, 0.22)', amp: 32, freq: 0.0038, speed: 0.010, offset: 45 },
+          { color: 'rgba(244, 63, 94, 0.26)', amp: 42, freq: 0.0048, speed: -0.013, offset: 25 }
+        ];
+
+        function render() {
+          t += 1;
+          mouse.x += (mouse.targetX - mouse.x) * 0.05;
+          mouse.y += (mouse.targetY - mouse.y) * 0.05;
+
+          ctx.clearRect(0, 0, width, height);
+
+          // Soft radial ambient glow following pointer
+          const gx = mouse.x * width;
+          const gy = mouse.y * height;
+          const bgGrad = ctx.createRadialGradient(gx, gy, 10, gx, gy, Math.max(width, height) * 0.55);
+          bgGrad.addColorStop(0, 'rgba(0, 240, 255, 0.08)');
+          bgGrad.addColorStop(0.5, 'rgba(168, 85, 247, 0.04)');
+          bgGrad.addColorStop(1, 'rgba(6, 8, 15, 0)');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, width, height);
+
+          // Draw 5 layered discipline frequency waves
+          const baseY = height * 0.52 + (mouse.y - 0.5) * 60;
+          waves.forEach((w, idx) => {
+            ctx.beginPath();
+            ctx.strokeStyle = w.color;
+            ctx.lineWidth = idx === 0 || idx === 2 ? 1.8 : 1.2;
+
+            const mouseBoost = 0.7 + mouse.x * 0.8;
+            for (let x = 0; x <= width; x += 8) {
+              const normX = x / width;
+              const envelope = Math.sin(normX * Math.PI);
+              const distFromMouse = Math.abs(normX - mouse.x);
+              const localRipple = Math.exp(-distFromMouse * 6) * 28 * Math.sin(t * 0.05 + idx);
+              const y =
+                baseY +
+                w.offset +
+                Math.sin(x * w.freq * mouseBoost + t * w.speed + idx) * w.amp * envelope +
+                Math.cos(x * w.freq * 0.5 - t * w.speed * 0.7) * (w.amp * 0.35) +
+                localRipple;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          });
+
+          // Draw floating frequency particles
+          particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0) p.x = 1;
+            if (p.x > 1) p.x = 0;
+            if (p.y < 0) p.y = 1;
+            if (p.y > 1) p.y = 0;
+
+            const px = p.x * width;
+            const py = p.y * height;
+            const pulse = 0.4 + 0.6 * Math.abs(Math.sin(t * 0.025 + p.phase));
+
+            ctx.beginPath();
+            ctx.arc(px, py, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = pulse * 0.75;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          });
+
+          requestAnimationFrame(render);
+        }
+
+        render();
+      }
+
+      /* -----------------------------------------
+         5. PROCEDURAL GENERATIVE ARTWORK ENGINE
+            (10 distinct Processing-inspired patterns)
+         ----------------------------------------- */
+      function drawGenerativeArtwork(ctx, w, h, algoType, time, accentColor) {
+        // Dark canvas base
+        ctx.fillStyle = '#050811';
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const minDim = Math.min(w, h);
+
+        ctx.save();
+
+        switch (algoType) {
+          case 'oscilloscope': {
+            // Lissajous feedback curves with glowing trails
+            ctx.strokeStyle = 'rgba(0, 240, 255, 0.08)';
+            ctx.lineWidth = 1;
+            for (let gx = 0; gx < w; gx += w / 8) {
+              ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+            }
+            for (let gy = 0; gy < h; gy += h / 6) {
+              ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+            }
+
+            for (let layer = 0; layer < 3; layer++) {
+              ctx.beginPath();
+              ctx.strokeStyle = layer === 0 ? '#00f0ff' : layer === 1 ? 'rgba(0, 240, 255, 0.45)' : 'rgba(56, 189, 248, 0.25)';
+              ctx.lineWidth = layer === 0 ? 2 : 1;
+              const rx = w * (0.36 - layer * 0.04);
+              const ry = h * (0.36 - layer * 0.04);
+              const phase = time * 0.9 + layer * 0.4;
+              for (let i = 0; i <= 260; i++) {
+                const a = (i / 260) * Math.PI * 2;
+                const x = cx + Math.sin(3 * a + phase) * rx;
+                const y = cy + Math.sin(4 * a + time * 0.4) * ry;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+              }
+              ctx.stroke();
+            }
+            break;
+          }
+
+          case 'servoGrid': {
+            // Kinetic mechanical vector field
+            const cols = 12, rows = 8;
+            const cellW = w / (cols + 1);
+            const cellH = h / (rows + 1);
+            const len = Math.min(cellW, cellH) * 0.42;
+
+            for (let r = 1; r <= rows; r++) {
+              for (let c = 1; c <= cols; c++) {
+                const x = c * cellW;
+                const y = r * cellH;
+                const dist = Math.hypot(x - cx, y - cy);
+                const angle = Math.sin(dist * 0.015 - time * 2.2) * Math.PI + (c * 0.15);
+                const energy = (Math.sin(dist * 0.02 - time * 2.2) + 1) * 0.5;
+
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.strokeStyle = `rgba(0, 240, 255, ${0.25 + energy * 0.75})`;
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(-len * 0.6, 0);
+                ctx.lineTo(len, 0);
+                ctx.stroke();
+
+                ctx.fillStyle = energy > 0.7 ? '#ffffff' : '#00f0ff';
+                ctx.beginPath();
+                ctx.arc(len, 0, 2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              }
+            }
+            break;
+          }
+
+          case 'contours': {
+            // Topographic breathing contour lines
+            const lines = 16;
+            for (let i = 0; i < lines; i++) {
+              const ratio = i / lines;
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(16, 185, 129, ${0.2 + ratio * 0.75})`;
+              ctx.lineWidth = i % 4 === 0 ? 1.8 : 1;
+              const baseY = h * (0.12 + ratio * 0.78);
+              for (let x = 0; x <= w; x += 6) {
+                const nx = x / w;
+                const elev =
+                  Math.sin(nx * 6 + time * 0.7 + i * 0.35) * (h * 0.08) +
+                  Math.cos(nx * 11 - time * 0.5 + i * 0.2) * (h * 0.035);
+                const y = baseY + elev;
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+              }
+              ctx.stroke();
+            }
+            break;
+          }
+
+          case 'currents': {
+            // Flowing ocean current ribbons & particles
+            const strands = 26;
+            for (let i = 0; i < strands; i++) {
+              const yStart = (i / strands) * h;
+              ctx.beginPath();
+              ctx.strokeStyle = i % 3 === 0 ? 'rgba(52, 211, 153, 0.75)' : 'rgba(16, 185, 129, 0.32)';
+              ctx.lineWidth = i % 3 === 0 ? 1.8 : 1;
+              for (let x = 0; x <= w; x += 10) {
+                const nx = x / w;
+                const flow =
+                  Math.sin(nx * 5 - time * 1.4 + i * 0.25) * (h * 0.1) +
+                  Math.sin(nx * 9 + time * 0.8) * (h * 0.03);
+                const y = (yStart + flow + h) % h;
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+              }
+              ctx.stroke();
+
+              // Moving glowing current particle on each strand
+              const px = ((time * 70 + i * 47) % (w + 20)) - 10;
+              const pnx = px / w;
+              const py = (yStart + Math.sin(pnx * 5 - time * 1.4 + i * 0.25) * (h * 0.1) + Math.sin(pnx * 9 + time * 0.8) * (h * 0.03) + h) % h;
+              ctx.fillStyle = '#a7f3d0';
+              ctx.beginPath();
+              ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            break;
+          }
+
+          case 'harmonicRings': {
+            // Concentric acoustic overtone rings
+            const rings = 7;
+            for (let r = 1; r <= rings; r++) {
+              const baseR = (minDim * 0.42) * (r / rings);
+              ctx.beginPath();
+              ctx.strokeStyle = r % 2 === 0 ? 'rgba(168, 85, 247, 0.85)' : 'rgba(216, 180, 254, 0.45)';
+              ctx.lineWidth = r === 4 ? 2.2 : 1.3;
+              for (let i = 0; i <= 180; i++) {
+                const a = (i / 180) * Math.PI * 2;
+                const wave = Math.sin(a * (r + 2) + time * (1.2 + r * 0.25)) * (minDim * 0.028);
+                const rad = baseR + wave;
+                const x = cx + Math.cos(a) * rad;
+                const y = cy + Math.sin(a) * rad;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+              }
+              ctx.closePath();
+              ctx.stroke();
+            }
+            break;
+          }
+
+          case 'chladni': {
+            // Chladni standing wave geometric interference dots
+            const step = Math.max(8, Math.floor(minDim / 26));
+            const n = 3 + Math.sin(time * 0.45) * 1.5;
+            const m = 5 + Math.cos(time * 0.35) * 1.5;
+            for (let y = step; y < h; y += step) {
+              for (let x = step; x < w; x += step) {
+                const nx = (x / w) * 2 - 1;
+                const ny = (y / h) * 2 - 1;
+                const val =
+                  Math.cos(n * Math.PI * nx) * Math.cos(m * Math.PI * ny) -
+                  Math.cos(m * Math.PI * nx) * Math.cos(n * Math.PI * ny);
+                const intensity = 1 - Math.min(1, Math.abs(val) * 2.2);
+                if (intensity > 0.25) {
+                  ctx.fillStyle = `rgba(192, 132, 252, ${intensity})`;
+                  ctx.beginPath();
+                  ctx.arc(x, y, 1.2 + intensity * 1.8, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              }
+            }
+            break;
+          }
+
+          case 'socialNodes': {
+            // Pulsing social network graph with propagating wave
+            const count = 24;
+            const nodes = [];
+            for (let i = 0; i < count; i++) {
+              const angle = (i / count) * Math.PI * 2 + Math.sin(time * 0.3 + i) * 0.15;
+              const rad = minDim * (0.18 + (i % 4) * 0.09) + Math.cos(time * 0.7 + i * 1.3) * 8;
+              nodes.push({
+                x: cx + Math.cos(angle) * rad * (w / minDim) * 0.82,
+                y: cy + Math.sin(angle) * rad
+              });
+            }
+
+            // Propagating consensus ripple
+            const rippleR = ((time * 65) % (minDim * 0.85));
+            ctx.beginPath();
+            ctx.arc(cx, cy, rippleR, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(245, 158, 11, 0.22)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Edges
+            for (let i = 0; i < count; i++) {
+              for (let j = i + 1; j < count; j++) {
+                const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+                if (d < minDim * 0.42) {
+                  ctx.strokeStyle = `rgba(245, 158, 11, ${(1 - d / (minDim * 0.42)) * 0.5})`;
+                  ctx.lineWidth = 1;
+                  ctx.beginPath();
+                  ctx.moveTo(nodes[i].x, nodes[i].y);
+                  ctx.lineTo(nodes[j].x, nodes[j].y);
+                  ctx.stroke();
+                }
+              }
+            }
+
+            // Nodes
+            nodes.forEach((n, idx) => {
+              const distC = Math.hypot(n.x - cx, n.y - cy);
+              const active = Math.abs(distC - rippleR) < 25;
+              ctx.fillStyle = active ? '#fef08a' : '#f59e0b';
+              ctx.beginPath();
+              ctx.arc(n.x, n.y, active ? 4.2 : 2.6, 0, Math.PI * 2);
+              ctx.fill();
+            });
+            break;
+          }
+
+          case 'opinionFlow': {
+            // Multi-channel collective ribbons
+            const ribbons = 14;
+            for (let r = 0; r < ribbons; r++) {
+              ctx.beginPath();
+              const ratio = r / ribbons;
+              ctx.strokeStyle = r % 3 === 0 ? 'rgba(251, 191, 36, 0.85)' : 'rgba(245, 158, 11, 0.35)';
+              ctx.lineWidth = r % 3 === 0 ? 2 : 1.1;
+              for (let x = 0; x <= w; x += 6) {
+                const nx = x / w;
+                const pinch = 0.25 + 0.75 * Math.abs(Math.cos(nx * Math.PI - 0.5));
+                const spread = (ratio - 0.5) * h * 0.65 * pinch;
+                const wave = Math.sin(nx * 6 - time * 1.6 + r * 0.3) * (h * 0.08);
+                const y = cy + spread + wave;
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+              }
+              ctx.stroke();
+            }
+            break;
+          }
+
+          case 'ecgPulse': {
+            // Rhythmic glowing ECG & heartbeat bloom
+            const beatPhase = (time * 1.2) % 1;
+            const pulseRadius = beatPhase * minDim * 0.45;
+            ctx.beginPath();
+            ctx.arc(cx, cy, pulseRadius, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(244, 63, 94, ${(1 - beatPhase) * 0.45})`;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.strokeStyle = '#f43f5e';
+            ctx.lineWidth = 2.2;
+            ctx.shadowColor = '#f43f5e';
+            ctx.shadowBlur = 12;
+
+            for (let x = 0; x <= w; x += 3) {
+              const p = ((x / w) * 2.2 - time * 0.85) % 1;
+              const normP = p < 0 ? p + 1 : p;
+              let yOff = 0;
+              // PQRST Gaussian approximation
+              yOff -= Math.exp(-Math.pow((normP - 0.22) / 0.03, 2)) * 0.10;
+              yOff += Math.exp(-Math.pow((normP - 0.34) / 0.015, 2)) * 0.12;
+              yOff -= Math.exp(-Math.pow((normP - 0.38) / 0.018, 2)) * 0.58;
+              yOff += Math.exp(-Math.pow((normP - 0.42) / 0.018, 2)) * 0.22;
+              yOff -= Math.exp(-Math.pow((normP - 0.58) / 0.05, 2)) * 0.16;
+
+              const y = cy + yOff * (h * 0.55);
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+            break;
+          }
+
+          case 'breathOrb': {
+            // Expanding/contracting organic breathing mandala
+            const breath = 0.65 + 0.35 * Math.sin(time * 0.9);
+            const layers = 6;
+            for (let l = 0; l < layers; l++) {
+              ctx.beginPath();
+              const baseR = minDim * (0.14 + l * 0.055) * breath;
+              ctx.strokeStyle = `rgba(244, 63, 94, ${0.85 - l * 0.11})`;
+              ctx.fillStyle = `rgba(244, 63, 94, ${0.06})`;
+              ctx.lineWidth = 1.5;
+
+              for (let i = 0; i <= 140; i++) {
+                const a = (i / 140) * Math.PI * 2;
+                const petal = Math.sin(a * 6 + time * (0.4 + l * 0.1) * (l % 2 === 0 ? 1 : -1)) * (minDim * 0.035 * breath);
+                const r = baseR + petal;
+                const x = cx + Math.cos(a) * r;
+                const y = cy + Math.sin(a) * r;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+              }
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+            }
+            break;
+          }
+        }
+
+        ctx.restore();
+      }
+
+      /* -----------------------------------------
+         6. ARCHITECTURAL SVG SKETCH GENERATOR
+         ----------------------------------------- */
+      function buildSketchSVG(type, accentColor) {
+        const stroke = accentColor || '#00f0ff';
+        const shapes = {
+          lissajous: `
+            <path d="M25,60 C25,15 175,105 175,60 C175,15 25,105 25,60 Z" fill="none" stroke="${stroke}" stroke-width="1.5" stroke-dasharray="4 2" />
+            <line x1="15" y1="60" x2="185" y2="60" stroke="#64748b" stroke-width="0.8" />
+            <line x1="100" y1="10" x2="100" y2="110" stroke="#64748b" stroke-width="0.8" />
+            <text x="148" y="24" fill="#94a3b8" font-size="8" font-family="monospace">f(x)=sin(3t)</text>
+          `,
+          waveParam: `
+            <path d="M15,65 Q40,20 65,65 T115,65 T165,65" fill="none" stroke="${stroke}" stroke-width="1.5" />
+            <path d="M15,75 Q45,45 75,75 T135,75 T185,75" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />
+            <circle cx="65" cy="65" r="3" fill="${stroke}" />
+            <circle cx="115" cy="65" r="3" fill="${stroke}" />
+            <text x="18" y="22" fill="#94a3b8" font-size="8" font-family="monospace">amp * sin(ωt + φ)</text>
+          `,
+          matrix: `
+            <g stroke="${stroke}" stroke-width="1.2" opacity="0.85">
+              <line x1="35" y1="30" x2="50" y2="40" /><line x1="75" y1="30" x2="92" y2="35" /><line x1="115" y1="30" x2="130" y2="20" /><line x1="155" y1="30" x2="170" y2="38" />
+              <line x1="35" y1="60" x2="52" y2="52" /><line x1="75" y1="60" x2="90" y2="72" /><line x1="115" y1="60" x2="132" y2="55" /><line x1="155" y1="60" x2="168" y2="48" />
+              <line x1="35" y1="90" x2="48" y2="80" /><line x1="75" y1="90" x2="92" y2="85" /><line x1="115" y1="90" x2="130" y2="100" /><line x1="155" y1="90" x2="172" y2="84" />
+            </g>
+            <text x="18" y="18" fill="#94a3b8" font-size="8" font-family="monospace">GRID[i][j] θ=atan2()</text>
+          `,
+          contour: `
+            <ellipse cx="100" cy="62" rx="70" ry="38" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2" />
+            <ellipse cx="104" cy="60" rx="48" ry="26" fill="none" stroke="${stroke}" stroke-width="1.3" />
+            <ellipse cx="108" cy="58" rx="24" ry="13" fill="none" stroke="${stroke}" stroke-width="1.6" />
+            <text x="18" y="18" fill="#94a3b8" font-size="8" font-family="monospace">ELEV: noise(x,y,z)</text>
+          `,
+          flow: `
+            <path d="M15,35 C60,15 110,55 185,30" fill="none" stroke="${stroke}" stroke-width="1.4" />
+            <path d="M15,60 C70,40 120,85 185,55" fill="none" stroke="${stroke}" stroke-width="1.4" stroke-dasharray="5 2" />
+            <path d="M15,85 C65,70 125,105 185,80" fill="none" stroke="#94a3b8" stroke-width="1.1" />
+            <polygon points="182,27 189,30 182,33" fill="${stroke}" />
+            <text x="18" y="18" fill="#94a3b8" font-size="8" font-family="monospace">FLOW VECTOR FIELD</text>
+          `,
+          rings: `
+            <circle cx="100" cy="60" r="42" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3" />
+            <circle cx="100" cy="60" r="28" fill="none" stroke="${stroke}" stroke-width="1.5" />
+            <circle cx="100" cy="60" r="14" fill="none" stroke="${stroke}" stroke-width="1.5" />
+            <line x1="100" y1="60" x2="142" y2="60" stroke="#94a3b8" stroke-width="0.9" />
+            <text x="18" y="18" fill="#94a3b8" font-size="8" font-family="monospace">r = R0 + sin(nθ)</text>
+          `,
+          chladni: `
+            <rect x="45" y="15" width="110" height="90" fill="none" stroke="#64748b" stroke-width="1" />
+            <path d="M45,15 L155,105 M155,15 L45,105" stroke="${stroke}" stroke-width="1.2" stroke-dasharray="3 3" />
+            <circle cx="100" cy="60" r="26" fill="none" stroke="${stroke}" stroke-width="1.5" />
+            <text x="18" y="114" fill="#94a3b8" font-size="8" font-family="monospace">NODE LINE: n=3, m=5</text>
+          `,
+          network: `
+            <g stroke="#64748b" stroke-width="1">
+              <line x1="45" y1="40" x2="100" y2="60" /><line x1="45" y1="85" x2="100" y2="60" />
+              <line x1="100" y1="60" x2="155" y2="35" /><line x1="100" y1="60" x2="155" y2="85" />
+              <line x1="155" y1="35" x2="155" y2="85" />
+            </g>
+            <circle cx="45" cy="40" r="4" fill="${stroke}" /><circle cx="45" cy="85" r="4" fill="#94a3b8" />
+            <circle cx="100" cy="60" r="6" fill="${stroke}" /><circle cx="155" cy="35" r="4" fill="${stroke}" />
+            <circle cx="155" cy="85" r="4" fill="#94a3b8" />
+            <text x="18" y="18" fill="#94a3b8" font-size="8" font-family="monospace">SIGNAL PROPAGATION</text>
+          `,
+          ecg: `
+            <polyline points="15,65 55,65 65,55 75,65 85,72 95,22 105,82 115,65 135,52 150,65 185,65" fill="none" stroke="${stroke}" stroke-width="1.8" />
+            <text x="89" y="16" fill="#94a3b8" font-size="8" font-family="monospace">R-PEAK</text>
+            <text x="18" y="106" fill="#94a3b8" font-size="8" font-family="monospace">CYCLE: 72 BPM (1.2Hz)</text>
+          `,
+          finalGrid: `
+            <rect x="28" y="22" width="144" height="76" rx="4" fill="none" stroke="${stroke}" stroke-width="1.5" />
+            <line x1="28" y1="48" x2="172" y2="48" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2" />
+            <line x1="100" y1="22" x2="100" y2="98" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2" />
+            <circle cx="100" cy="60" r="18" fill="none" stroke="${stroke}" stroke-width="1.4" />
+            <text x="34" y="16" fill="#94a3b8" font-size="8" font-family="monospace">FINAL RENDER SPEC 60FPS</text>
+          `
+        };
+
+        return `
+          <svg viewBox="0 0 200 120" class="w-full h-36 rounded-lg bg-sketch-grid border border-white/10">
+            ${shapes[type] || shapes.finalGrid}
+          </svg>
+        `;
+      }
+
+      /* -----------------------------------------
+         7. RENDER DISCIPLINE CARDS & GALLERY
+         ----------------------------------------- */
+      let activeDeptFilter = 'all';
+      let cardAnimations = [];
+      let cardObserver = null;
+
+      function renderDisciplineCards() {
+        const container = document.getElementById('disciplineCards');
+        container.innerHTML = DEPARTMENTS.map(dept => `
+          <button
+            type="button"
+            data-dept="${dept.id}"
+            class="discipline-card group text-left p-5 rounded-2xl border border-white/10 bg-[#0c1120]/80 hover:bg-[#11182c] transition-all cursor-pointer flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-2.5 h-2.5 rounded-full" style="background:${dept.color}; box-shadow:0 0 12px ${dept.color};"></span>
+                <span class="font-mono text-[11px] text-slate-400">${dept.freq}</span>
+              </div>
+              <div class="text-xs font-mono text-slate-400 mb-1">${dept.name} ‧ ${dept.grade}</div>
+              <h3 class="text-lg font-bold text-white group-hover:translate-x-0.5 transition-transform mb-2" style="color: ${dept.color};">
+                ${dept.theme}
+              </h3>
+              <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                ${dept.desc}
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-300">
+              <span>${dept.enTheme}</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </button>
+        `).join('');
+
+        container.querySelectorAll('.discipline-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setFilter(btn.dataset.dept);
+            document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      }
+
+      function renderFilterBar() {
+        const bar = document.getElementById('filterBar');
+        const allBtn = `
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer ${
+              activeDeptFilter === 'all'
+                ? 'bg-white text-slate-950 border-white'
+                : 'bg-white/5 text-slate-300 border-white/15 hover:bg-white/10'
+            }"
+          >
+            全部作品 <span class="font-mono text-[11px] opacity-70 ml-1">${ARTWORKS.length}</span>
+          </button>
+        `;
+
+        const deptBtns = DEPARTMENTS.map(d => {
+          const count = ARTWORKS.filter(a => a.deptId === d.id).length;
+          const isActive = activeDeptFilter === d.id;
+          return `
+            <button
+              type="button"
+              data-filter="${d.id}"
+              class="filter-pill flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer ${
+                isActive
+                  ? 'bg-white/15 text-white border-white/40'
+                  : 'bg-white/5 text-slate-300 border-white/15 hover:bg-white/10'
+              }"
+              style="${isActive ? `border-color:${d.color}; box-shadow: 0 0 18px ${d.glow};` : ''}"
+            >
+              <span class="w-2 h-2 rounded-full" style="background:${d.color};"></span>
+              ${d.name}
+              <span class="font-mono text-[11px] opacity-60">${count}</span>
+            </button>
+          `;
+        }).join('');
+
+        bar.innerHTML = allBtn + deptBtns;
+
+        bar.querySelectorAll('.filter-pill').forEach(pill => {
+          pill.addEventListener('click', () => setFilter(pill.dataset.filter));
+        });
+      }
+
+      function setFilter(deptId) {
+        activeDeptFilter = deptId;
+        renderFilterBar();
+        renderGallery();
+      }
+
+      function renderGallery() {
+        const grid = document.getElementById('galleryGrid');
+        const countEl = document.getElementById('artworkCountDisplay');
+
+        // Clean up previous thumbnail loops
+        cardAnimations.forEach(item => { item.active = false; });
+        cardAnimations = [];
+        if (cardObserver) cardObserver.disconnect();
+
+        const filtered = activeDeptFilter === 'all'
+          ? ARTWORKS
+          : ARTWORKS.filter(a => a.deptId === activeDeptFilter);
+
+        countEl.textContent = filtered.length;
+
+        grid.innerHTML = filtered.map(art => {
+          const dept = getDept(art.deptId);
+          return `
+            <article
+              data-artwork-id="${art.id}"
+              class="artwork-card group rounded-2xl border border-white/10 bg-[#0c1120] overflow-hidden hover:border-white/25 transition-all duration-300 cursor-pointer flex flex-col"
+            >
+              <!-- Live Generative Canvas Thumbnail -->
+              <div class="relative aspect-[16/10] w-full bg-[#050811] overflow-hidden">
+                <canvas data-thumb-algo="${art.algoType}" data-thumb-color="${dept.color}" class="thumb-canvas w-full h-full block group-hover:scale-[1.03] transition-transform duration-500"></canvas>
+                <div class="absolute top-3 left-3 flex items-center gap-2">
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-black/65 backdrop-blur-md border border-white/10 text-slate-200">
+                    ${art.id}
+                  </span>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full backdrop-blur-md font-medium" style="background:${dept.glow}; color:${dept.color}; border:1px solid ${dept.color}44;">
+                    ${dept.name}
+                  </span>
+                </div>
+                <div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-[11px] font-mono text-white">
+                  檢視作品與空間 →
+                </div>
+              </div>
+
+              <!-- Card Info -->
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors mb-1">
+                    ${art.title}
+                  </h3>
+                  <p class="font-mono text-[11px] text-slate-400 mb-3">${art.enTitle}</p>
+                </div>
+
+                <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                  <span>${art.author}</span>
+                  <span class="font-mono text-[10px]" style="color:${dept.color};">${dept.theme}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Attach click listeners to open modal
+        grid.querySelectorAll('.artwork-card').forEach(card => {
+          card.addEventListener('click', () => openArtworkModal(card.dataset.artworkId));
+        });
+
+        // Setup IntersectionObserver for lightweight canvas rendering
+        cardObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            const anim = cardAnimations.find(a => a.canvas === entry.target);
+            if (anim) anim.visible = entry.isIntersecting;
+          });
+        }, { threshold: 0.05 });
+
+        grid.querySelectorAll('.thumb-canvas').forEach((canvas, idx) => {
+          const item = {
+            canvas,
+            ctx: canvas.getContext('2d'),
+            algo: canvas.dataset.thumbAlgo,
+            color: canvas.dataset.thumbColor,
+            visible: true,
+            active: true,
+            offset: idx * 1.7
+          };
+          cardAnimations.push(item);
+          cardObserver.observe(canvas);
+        });
+      }
+
+      // Unified requestAnimationFrame loop for visible gallery thumbnails + mini spatial preview
+      let globalTime = 0;
+      let miniPreviewCanvas = null;
+      let miniPreviewCtx = null;
+
+      function startThumbnailLoop() {
+        miniPreviewCanvas = document.getElementById('spatialPreviewMiniCanvas');
+        if (miniPreviewCanvas) miniPreviewCtx = miniPreviewCanvas.getContext('2d');
+
+        function tick() {
+          globalTime += 0.016;
+
+          // Update visible gallery card thumbnails
+          cardAnimations.forEach(item => {
+            if (!item.active || !item.visible) return;
+            const w = item.canvas.clientWidth;
+            const h = item.canvas.clientHeight;
+            if (w === 0 || h === 0) return;
+            if (item.canvas.width !== w || item.canvas.height !== h) {
+              item.canvas.width = w;
+              item.canvas.height = h;
+            }
+            drawGenerativeArtwork(item.ctx, w, h, item.algo, globalTime + item.offset, item.color);
+          });
+
+          // Update mini spatial section preview
+          if (miniPreviewCanvas && miniPreviewCtx) {
+            const mw = miniPreviewCanvas.clientWidth;
+            const mh = miniPreviewCanvas.clientHeight;
+            if (mw > 0 && mh > 0) {
+              if (miniPreviewCanvas.width !== mw || miniPreviewCanvas.height !== mh) {
+                miniPreviewCanvas.width = mw;
+                miniPreviewCanvas.height = mh;
+              }
+              drawGenerativeArtwork(miniPreviewCtx, mw, mh, 'oscilloscope', globalTime, '#00f0ff');
+            }
+          }
+
+          requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      /* -----------------------------------------
+         8. ARTWORK DETAIL MODAL (4 Tabs + Live Canvas)
+         ----------------------------------------- */
+      const modal = document.getElementById('artworkModal');
+      let currentArtworkIndex = 0;
+      let modalTab = 'artwork';
+      let modalPaused = false;
+      let modalTime = 0;
+      let modalRafId = null;
+
+      function openArtworkModal(artworkId, initialTab = 'artwork') {
+        const idx = ARTWORKS.findIndex(a => a.id === artworkId);
+        if (idx === -1) return;
+        currentArtworkIndex = idx;
+        populateModal(ARTWORKS[currentArtworkIndex]);
+        switchModalTab(initialTab);
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+
+        modalPaused = false;
+        document.getElementById('togglePauseCanvasBtn').textContent = '⏸ 暫停動態';
+        startModalCanvasLoop();
+      }
+
+      function closeArtworkModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+        if (modalRafId) {
+          cancelAnimationFrame(modalRafId);
+          modalRafId = null;
+        }
+      }
+
+      function populateModal(art) {
+        const dept = getDept(art.deptId);
+
+        document.getElementById('modalArtworkId').textContent = art.id;
+        document.getElementById('modalArtworkId').style.color = dept.color;
+        document.getElementById('modalTitle').textContent = art.title;
+        document.getElementById('modalSubtitle').textContent = `${art.enTitle} ‧ ${art.author}`;
+
+        // Tab 1 Metadata
+        document.getElementById('metaAuthor').textContent = art.author;
+        document.getElementById('metaTools').textContent = art.tools;
+        document.getElementById('metaFreq').textContent = art.freq;
+        document.getElementById('metaFreq').style.color = dept.color;
+        document.getElementById('metaDimensions').textContent = art.dimensions;
+
+        document.getElementById('metaKeywords').innerHTML = art.keywords.map(k => `
+          <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300"># ${k}</span>
+        `).join('');
+
+        // Tab 2 Spatial Room Accent Glow & Note
+        const room = document.getElementById('spatialRoomContainer');
+        room.style.setProperty('--accent-glow', dept.glow);
+        document.getElementById('modalSpatialNote').textContent = art.spatialNote;
+
+        // Tab 3 Sketches
+        document.getElementById('sketchesContainer').innerHTML = art.sketches.map(sk => `
+          <div class="p-4 rounded-xl border border-white/10 bg-white/[0.02] flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/10 text-slate-200">${sk.stage}</span>
+              <span class="font-mono text-[10px]" style="color:${dept.color};">${art.id}</span>
+            </div>
+            ${buildSketchSVG(sk.svgType, dept.color)}
+            <div>
+              <h4 class="text-sm font-semibold text-white mb-1">${sk.title}</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">${sk.note}</p>
+            </div>
+          </div>
+        `).join('');
+
+        // Tab 4 Concept
+        document.getElementById('conceptMain').textContent = art.conceptMain;
+        document.getElementById('conceptProcess').textContent = art.conceptProcess;
+        const badge = document.getElementById('conceptDeptBadge');
+        badge.textContent = `${dept.name} ‧ ${dept.theme}`;
+        badge.style.color = dept.color;
+      }
+
+      function switchModalTab(tabName) {
+        modalTab = tabName;
+        document.querySelectorAll('.modal-tab-btn').forEach(btn => {
+          const isActive = btn.dataset.tab === tabName;
+          btn.classList.toggle('border-cyan-400', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('border-transparent', !isActive);
+          btn.classList.toggle('text-slate-400', !isActive);
+        });
+
+        document.querySelectorAll('.modal-tab-panel').forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+        });
+      }
+
+      function setSpatialMode(mode) {
+        const frame = document.getElementById('spatialArtworkFrame');
+        const projBtn = document.getElementById('modeProjectionBtn');
+        const boxBtn = document.getElementById('modeLightboxBtn');
+        const tag = document.getElementById('spatialScaleTag');
+
+        if (mode === 'projection') {
+          frame.classList.remove('spatial-frame-lightbox');
+          frame.classList.add('spatial-frame-projection');
+          projBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-400/40';
+          boxBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-400 hover:text-white border border-transparent';
+          tag.textContent = 'MODE: PROJECTION WALL ‧ 320 × 200 cm';
+        } else {
+          frame.classList.remove('spatial-frame-projection');
+          frame.classList.add('spatial-frame-lightbox');
+          boxBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-400/40';
+          projBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-400 hover:text-white border border-transparent';
+          tag.textContent = 'MODE: LIGHTBOX FRAME ‧ 160 × 120 cm';
+        }
+      }
+
+      function startModalCanvasLoop() {
+        if (modalRafId) cancelAnimationFrame(modalRafId);
+        const liveCanvas = document.getElementById('modalLiveCanvas');
+        const liveCtx = liveCanvas.getContext('2d');
+        const spatialCanvas = document.getElementById('modalSpatialCanvas');
+        const spatialCtx = spatialCanvas.getContext('2d');
+
+        function renderModal() {
+          if (!modalPaused) modalTime += 0.018;
+          const art = ARTWORKS[currentArtworkIndex];
+          const dept = getDept(art.deptId);
+
+          if (modalTab === 'artwork') {
+            const w = liveCanvas.clientWidth;
+            const h = liveCanvas.clientHeight;
+            if (w > 0 && h > 0) {
+              if (liveCanvas.width !== w || liveCanvas.height !== h) {
+                liveCanvas.width = w;
+                liveCanvas.height = h;
+              }
+              drawGenerativeArtwork(liveCtx, w, h, art.algoType, modalTime, dept.color);
+            }
+          } else if (modalTab === 'spatial') {
+            const sw = spatialCanvas.clientWidth;
+            const sh = spatialCanvas.clientHeight;
+            if (sw > 0 && sh > 0) {
+              if (spatialCanvas.width !== sw || spatialCanvas.height !== sh) {
+                spatialCanvas.width = sw;
+                spatialCanvas.height = sh;
+              }
+              drawGenerativeArtwork(spatialCtx, sw, sh, art.algoType, modalTime, dept.color);
+            }
+          }
+
+          modalRafId = requestAnimationFrame(renderModal);
+        }
+
+        renderModal();
+      }
+
+      /* -----------------------------------------
+         9. EVENT LISTENERS & INITIALIZATION
+         ----------------------------------------- */
+      window.addEventListener('DOMContentLoaded', () => {
+        // Init Hero & Gallery
+        initHeroCanvas();
+        renderDisciplineCards();
+        renderFilterBar();
+        renderGallery();
+        startThumbnailLoop();
+
+        // Ambient Sound Toggle
+        document.getElementById('soundToggleBtn').addEventListener('click', toggleAmbientSound);
+
+        // Mobile Nav Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Spatial Demo CTA Button
+        document.getElementById('openSpatialDemoBtn').addEventListener('click', () => {
+          openArtworkModal('PF-01', 'spatial');
+        });
+
+        // Modal Controls
+        document.getElementById('modalCloseBtn').addEventListener('click', closeArtworkModal);
+        modal.addEventListener('click', e => {
+          if (e.target === modal) closeArtworkModal();
+        });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeArtworkModal();
+          }
+        });
+
+        document.getElementById('modalPrevBtn').addEventListener('click', () => {
+          currentArtworkIndex = (currentArtworkIndex - 1 + ARTWORKS.length) % ARTWORKS.length;
+          populateModal(ARTWORKS[currentArtworkIndex]);
+        });
+        document.getElementById('modalNextBtn').addEventListener('click', () => {
+          currentArtworkIndex = (currentArtworkIndex + 1) % ARTWORKS.length;
+          populateModal(ARTWORKS[currentArtworkIndex]);
+        });
+
+        document.querySelectorAll('.modal-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchModalTab(btn.dataset.tab));
+        });
+
+        document.getElementById('togglePauseCanvasBtn').addEventListener('click', () => {
+          modalPaused = !modalPaused;
+          document.getElementById('togglePauseCanvasBtn').textContent = modalPaused ? '▶ 繼續動態' : '⏸ 暫停動態';
+        });
+
+        document.getElementById('modeProjectionBtn').addEventListener('click', () => setSpatialMode('projection'));
+        document.getElementById('modeLightboxBtn').addEventListener('click', () => setSpatialMode('lightbox'));
+      });
+    })();
+  </script>
+</body>
+</html>
